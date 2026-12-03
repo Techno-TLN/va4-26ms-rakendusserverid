@@ -1,0 +1,14 @@
+# systemd kasutajateenus. Asukoht serveris: ~/.config/systemd/user/notes.service
+# Käivitamine: systemctl --user daemon-reload && systemctl --user enable --now notes
+[Unit]
+Description=K-TVA4-26MS veebileht + API
+
+[Service]
+WorkingDirectory=%h/app
+ExecStart=/usr/bin/node server.js
+# Sinu port: serveris käsk  echo $((2000 + $(id -u)))
+Environment=PORT=3001
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
