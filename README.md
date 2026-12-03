@@ -26,6 +26,8 @@ Kursuse lõpuks õpilane:
 | 3 | Rakendusserver päriselt: Node.js REST API + systemd + Nginx | Oma API töötab aadressil `nimi.kursus…/api/` | [tunnid/03.md](tunnid/03.md) |
 | 4 | Oma server, HTTPS, Docker (valik), lõputöö esitlus | Iseseisvalt deploy'tud projekt | [tunnid/04.md](tunnid/04.md) |
 
+**Iseseisev töö:** [tunnid/iseseisev-too.md](tunnid/iseseisev-too.md) – Kohvik Kase näidisleht serverisse (näited kaustades `naide/demoleht/` ja `naide/node-rakendus/`).
+
 ## Repo sisu
 
 ```
@@ -33,7 +35,7 @@ README.md            ← see fail
 RAKENDUSSERVER.md    ← mis on rakendusserver, millised tüübid on olemas
 SPIKKER.md           ← HTTP, REST, curl, DNS, SSH, Linux, Git, Nginx
 tunnid/              ← iga kohtumise plaan, harjutused ja kodutöö
-naide/               ← näidisrakendus ja workflow'd, mida kopeerida
+naide/               ← näidisrakendus, workflow'd, demoleht/ ja node-rakendus/
 OPETAJALE.md         ← ühise kursuseserveri seadistus
 server/              ← serveri seadistus- ja õpilaste lisamise skriptid
 ```
