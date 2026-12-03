@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Kohvik Kask – väike kohvik ja kondiitriäri. Näidisleht kursusele K-TVA4-26MS.">
+  <title>Kontakt · Kohvik Kask</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+</head>
+<body>
+  <header>
+    <div class="riba">
+      <a class="logo" href="index.html"><img src="img/logo.svg" alt="" width="40" height="40"> Kohvik Kask</a>
+      <nav aria-label="Peamenüü">
+        <a href="index.html">Avaleht</a>
+        <a href="menuu.html">Menüü</a>
+        <a href="kontakt.html" aria-current="page">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <h1>Kontakt</h1>
+    <p>Avatud E–R 8–18, L 10–16. Aadress on väljamõeldud: Kase tänav 1, Tallinn.</p>
+    <h2>Jäta tagasiside</h2>
+    <form id="vorm">
+      <label for="nimi">Nimi</label>
+      <input id="nimi" name="nimi" type="text" required>
+      <label for="sonum">Sõnum</label>
+      <textarea id="sonum" name="sonum" rows="4" required></textarea>
+      <button class="nupp" type="submit">Saada</button>
+    </form>
+    <p id="teade" role="status"></p>
+    <h2>Viimased sõnumid</h2>
+    <ul id="kirjed"></ul>
+  </main>
+  <footer>
+    <p>Kohvik Kask on väljamõeldud kohvik. Lehe paigaldas: <strong>SINU NIMI</strong></p>
+  </footer>
+  <script src="vorm.js"></script>
+</body>
+</html>
