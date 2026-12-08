@@ -8,6 +8,8 @@ WorkingDirectory=%h/app
 ExecStart=/usr/bin/node server.js
 # Sinu port: serveris käsk  echo $((2000 + $(id -u)))
 Environment=PORT=3001
+# Testimiseks kooli võrgust otse pordile (http://193.40.160.3:<PORT>/):
+# Environment=HOST=0.0.0.0
 Restart=on-failure
 
 [Install]

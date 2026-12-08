@@ -8,6 +8,8 @@ WorkingDirectory=%h/app
 ExecStart=/usr/bin/node server.js
 # Pane siia õpetajalt saadud port:
 Environment=PORT=3001
+# Testimiseks kooli võrgust otse pordile (http://193.40.160.3:<PORT>/):
+# Environment=HOST=0.0.0.0
 Restart=on-failure
 
 [Install]
