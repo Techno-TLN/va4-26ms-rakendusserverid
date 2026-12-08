@@ -72,7 +72,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 // 127.0.0.1 = kättesaadav ainult samast masinast; internetti avab Nginx
-// 0.0.0.0 = kuulab kõigil liidestel (kooli võrgust otse pordile, tulemüür lubab)
+// 0.0.0.0 = kuulab kõigil liidestel; väljast ligi ainult siis, kui tulemüür (ufw) pordi lubab
 server.listen(PORT, HOST, () => {
   console.log(`API kuulab http://${HOST}:${PORT}`);
 });
