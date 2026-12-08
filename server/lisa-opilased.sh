@@ -25,6 +25,8 @@ while IFS=';' read -r ees pere gh _ || [[ -n "${ees:-}" ]]; do
   [[ -n "${kasutusel[$u]:-}" ]] && u="$u$(slug "$pere" | cut -c1)"
   n=2; base="$u"; while [[ -n "${kasutusel[$u]:-}" ]]; do u="$base$n"; n=$((n+1)); done
   kasutusel[$u]=1
+  # Linuxi kasutajanimi on tõstutundlik, nginxi map aga mitte: lubame ainult väiketähti
+  [[ $u =~ ^[a-z][a-z0-9-]{0,31}$ ]] || { echo "VIGA: sobimatu kasutajanimi '$u' ($ees $pere)"; exit 1; }
 
   if id "$u" &>/dev/null; then
     echo "olemas:   $u ($ees $pere)"
