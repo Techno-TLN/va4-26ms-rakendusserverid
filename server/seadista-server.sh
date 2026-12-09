@@ -133,7 +133,11 @@ systemctl restart systemd-journald
 echo ">> 8/9 Nginx"
 echo "$DOMEEN" > /etc/kursus-domeen
 touch /etc/nginx/kursus-pordid.map
-echo "server_tokens off;" > /etc/nginx/conf.d/kursus-turve.conf
+rm -f /etc/nginx/conf.d/kursus-turve.conf
+if ! grep -Eq '^\s*server_tokens\s+off' /etc/nginx/nginx.conf; then
+  # Ubuntu 26.04 nginx.conf sisaldab juba (kommenteeritud või aktiivset) server_tokens rida
+  sed -i -E 's/^\s*#?\s*server_tokens\s+\w+;/\tserver_tokens off;/' /etc/nginx/nginx.conf
+fi
 REGEX=$(printf '%s' "$DOMEEN" | sed 's/\./\\\\./g')
 cat > /etc/nginx/sites-available/kursus <<'EOF'
 # Õpilase API port: /etc/nginx/kursus-pordid.map (genereerib lisa-opilased.sh)

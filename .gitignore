@@ -1,3 +1,10 @@
 # Õpilaste nimekiri ei kuulu avalikku repasse
 *.csv
 !server/opilased.naidis.csv
+
+# Claude Code: isiklikud juhised ja seaded ei lähe avalikku repasse
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Hindamise väljavõtted (õpilaste andmed)
+hindamine/

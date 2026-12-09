@@ -3,6 +3,8 @@
 const http = require('node:http');
 
 const PORT = Number(process.env.PORT) || 3000;
+// HOST: vaikimisi 127.0.0.1 (ainult Nginxi kaudu). Testimiseks otse pordilt: HOST=0.0.0.0
+const HOST = process.env.HOST || '127.0.0.1';
 
 // Andmed hoitakse mälus – taaskäivitusel kaovad (vt 3. kohtumise kodutöö)
 let notes = [{ id: 1, text: 'Tere, maailm!' }];
@@ -70,6 +72,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 // 127.0.0.1 = kättesaadav ainult samast masinast; internetti avab Nginx
-server.listen(PORT, '127.0.0.1', () => {
-  console.log(`API kuulab http://127.0.0.1:${PORT}`);
+// 0.0.0.0 = kuulab kõigil liidestel; väljast ligi ainult siis, kui tulemüür (ufw) pordi lubab
+server.listen(PORT, HOST, () => {
+  console.log(`API kuulab http://${HOST}:${PORT}`);
 });

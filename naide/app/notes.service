@@ -8,6 +8,9 @@ WorkingDirectory=%h/app
 ExecStart=/usr/bin/node server.js
 # Pane siia õpetajalt saadud port:
 Environment=PORT=3001
+# Otse pordile (http://193.40.160.3:<PORT>/) – töötab AINULT siis, kui õpetaja on
+# tulemüüris pordid avanud: sudo ufw allow from 193.40.160.0/26 to any port 3000:3100 proto tcp
+# Environment=HOST=0.0.0.0
 Restart=on-failure
 
 [Install]
